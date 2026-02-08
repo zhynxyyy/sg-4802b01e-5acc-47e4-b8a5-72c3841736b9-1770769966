@@ -2,6 +2,7 @@ import { Download as DownloadIcon, FileCode, Package, ExternalLink, ChevronRight
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
 
 const downloadFiles = [
   {
@@ -60,6 +61,16 @@ const installSteps = [
 ];
 
 export function Download() {
+  const { toast } = useToast();
+
+  const handleDownload = (fileName: string) => {
+    toast({
+      title: "Download started",
+      description: `${fileName} is now downloading...`,
+      duration: 3000,
+    });
+  };
+
   return (
     <section id="download" className="relative py-32 overflow-hidden">
       <div className="absolute inset-0 gradient-bg opacity-50" />
@@ -100,7 +111,7 @@ export function Download() {
                   </div>
                 </div>
                 
-                <a href="/krypton.zip" download="krypton.zip">
+                <a href="/krypton.zip" download="krypton.zip" onClick={() => handleDownload("krypton.zip")}>
                   <Button
                     size="lg"
                     className="bg-brand-primary hover:bg-brand-primary/90 text-background font-bold text-lg px-8 py-6 shadow-xl shadow-brand-primary/40 hover:shadow-2xl hover:shadow-brand-primary/50 transition-all hover:scale-105"
@@ -151,21 +162,15 @@ export function Download() {
                     
                     {file.external ? (
                       <a href={file.external} target="_blank" rel="noopener noreferrer">
-                        <Button
-                          size={file.primary ? "lg" : "default"}
-                          className="bg-brand-secondary/20 hover:bg-brand-secondary/30 text-brand-secondary border border-brand-secondary/30"
-                        >
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          Get
+                        <Button className="w-full">
+                          <ExternalLink className="mr-2 h-4 w-4" />
+                          Download
                         </Button>
                       </a>
                     ) : (
-                      <a href={file.file} download>
-                        <Button
-                          size={file.primary ? "lg" : "default"}
-                          className="bg-brand-primary hover:bg-brand-primary/90 text-background font-bold shadow-lg shadow-brand-primary/30"
-                        >
-                          <DownloadIcon className="w-4 h-4 mr-2" />
+                      <a href={file.file} download onClick={() => handleDownload(file.name)}>
+                        <Button className="w-full" variant={file.primary ? "default" : "outline"}>
+                          <DownloadIcon className="mr-2 h-4 w-4" />
                           Download
                         </Button>
                       </a>
