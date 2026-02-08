@@ -6,14 +6,14 @@ import { Badge } from "@/components/ui/badge";
 const downloadFiles = [
   {
     name: "Krypton Client",
-    file: "krypton-1.21.1-v15.jar",
+    file: "/krypton-client.jar",
     size: "680.07 KB",
     description: "Main client file for Minecraft 1.21.1",
     primary: true,
   },
   {
     name: "Dupev3",
-    file: "Dupev3.jar",
+    file: "/dupe-v3.jar",
     size: "245 KB",
     description: "Alternative dupe utility module",
     primary: true,
@@ -160,13 +160,15 @@ export function Download() {
                         </Button>
                       </a>
                     ) : (
-                      <Button
-                        size={file.primary ? "lg" : "default"}
-                        className="bg-brand-primary hover:bg-brand-primary/90 text-background font-bold shadow-lg shadow-brand-primary/30"
-                      >
-                        <DownloadIcon className="w-4 h-4 mr-2" />
-                        Download
-                      </Button>
+                      <a href={file.file} download>
+                        <Button
+                          size={file.primary ? "lg" : "default"}
+                          className="bg-brand-primary hover:bg-brand-primary/90 text-background font-bold shadow-lg shadow-brand-primary/30"
+                        >
+                          <DownloadIcon className="w-4 h-4 mr-2" />
+                          Download
+                        </Button>
+                      </a>
                     )}
                   </div>
                   
