@@ -1,4 +1,4 @@
-import { Download, FileCode, Package, ExternalLink, ChevronRight } from "lucide-react";
+import { Download as DownloadIcon, FileCode, Package, ExternalLink, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -117,7 +117,7 @@ export function Download() {
                       </span>
                     ) : (
                       <span className="flex items-center gap-2">
-                        <Download className="w-4 h-4" />
+                        <DownloadIcon className="w-4 h-4" />
                         Download
                       </span>
                     )}
