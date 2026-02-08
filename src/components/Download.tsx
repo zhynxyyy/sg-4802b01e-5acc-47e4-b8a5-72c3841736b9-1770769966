@@ -1,4 +1,4 @@
-import { Download as DownloadIcon, FileCode, Package, ExternalLink, ChevronRight } from "lucide-react";
+import { Download as DownloadIcon, FileCode, Package, ExternalLink, ChevronRight, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -80,62 +80,102 @@ export function Download() {
             </p>
           </div>
 
-          {/* Download Cards */}
-          <div className="grid md:grid-cols-2 gap-6">
-            {downloadFiles.map((file, index) => (
-              <Card
-                key={index}
-                className={`relative p-6 bg-surface/50 backdrop-blur-sm border-border/50 transition-all duration-300 hover:-translate-y-1 ${
-                  file.primary
-                    ? "border-brand-primary/50 shadow-xl shadow-brand-primary/20"
-                    : "md:col-span-2 hover:border-brand-secondary/30 hover:shadow-lg hover:shadow-brand-secondary/10"
-                }`}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1 space-y-3">
-                    <div className="flex items-center gap-3">
-                      {file.primary ? (
-                        <Package className="w-6 h-6 text-brand-primary" />
-                      ) : (
-                        <FileCode className="w-5 h-5 text-brand-secondary" />
-                      )}
-                      <div>
-                        <h3 className={`font-display font-bold ${file.primary ? "text-xl" : "text-lg"}`}>
-                          {file.name}
-                        </h3>
-                        <p className="text-sm text-foreground/50">{file.size}</p>
-                      </div>
-                    </div>
-                    <p className="text-foreground/60">{file.description}</p>
+          {/* Main Download CTA */}
+          <div className="relative">
+            <Card className="relative p-8 bg-gradient-to-br from-brand-primary/20 via-brand-secondary/10 to-transparent backdrop-blur-sm border-brand-primary/50 shadow-2xl shadow-brand-primary/30">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="flex-1 space-y-3 text-center md:text-left">
+                  <div className="flex items-center justify-center md:justify-start gap-3">
+                    <Zap className="w-8 h-8 text-brand-primary" />
+                    <h3 className="text-3xl font-display font-black">
+                      Complete Package
+                    </h3>
                   </div>
-                  
-                  <Button
-                    size={file.primary ? "lg" : "default"}
-                    className={
-                      file.primary
-                        ? "bg-brand-primary hover:bg-brand-primary/90 text-background font-bold shadow-lg shadow-brand-primary/30"
-                        : "bg-brand-secondary/20 hover:bg-brand-secondary/30 text-brand-secondary border border-brand-secondary/30"
-                    }
-                  >
-                    {file.external ? (
-                      <span className="flex items-center gap-2">
-                        <ExternalLink className="w-4 h-4" />
-                        Get
-                      </span>
-                    ) : (
-                      <span className="flex items-center gap-2">
-                        <DownloadIcon className="w-4 h-4" />
-                        Download
-                      </span>
-                    )}
-                  </Button>
+                  <p className="text-lg text-foreground/70">
+                    Download the full Krypton Client bundle including all modules and utilities
+                  </p>
+                  <div className="flex items-center justify-center md:justify-start gap-2 text-sm text-foreground/50">
+                    <FileCode className="w-4 h-4" />
+                    <span>krypton.zip</span>
+                  </div>
                 </div>
                 
-                {file.primary && (
-                  <div className="absolute inset-0 rounded-lg opacity-50 blur-2xl bg-brand-primary/20 -z-10" />
-                )}
-              </Card>
-            ))}
+                <a href="/krypton.zip" download="krypton.zip">
+                  <Button
+                    size="lg"
+                    className="bg-brand-primary hover:bg-brand-primary/90 text-background font-bold text-lg px-8 py-6 shadow-xl shadow-brand-primary/40 hover:shadow-2xl hover:shadow-brand-primary/50 transition-all hover:scale-105"
+                  >
+                    <DownloadIcon className="w-5 h-5 mr-2" />
+                    Download Now
+                  </Button>
+                </a>
+              </div>
+              
+              <div className="absolute inset-0 rounded-lg opacity-30 blur-3xl bg-brand-primary/30 -z-10" />
+            </Card>
+          </div>
+
+          {/* Individual Download Cards */}
+          <div className="space-y-4">
+            <h3 className="text-2xl font-display font-bold text-center text-foreground/70">
+              Or download components individually
+            </h3>
+            
+            <div className="grid md:grid-cols-2 gap-6">
+              {downloadFiles.map((file, index) => (
+                <Card
+                  key={index}
+                  className={`relative p-6 bg-surface/50 backdrop-blur-sm border-border/50 transition-all duration-300 hover:-translate-y-1 ${
+                    file.primary
+                      ? "border-brand-primary/50 shadow-xl shadow-brand-primary/20"
+                      : "md:col-span-2 hover:border-brand-secondary/30 hover:shadow-lg hover:shadow-brand-secondary/10"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex-1 space-y-3">
+                      <div className="flex items-center gap-3">
+                        {file.primary ? (
+                          <Package className="w-6 h-6 text-brand-primary" />
+                        ) : (
+                          <FileCode className="w-5 h-5 text-brand-secondary" />
+                        )}
+                        <div>
+                          <h3 className={`font-display font-bold ${file.primary ? "text-xl" : "text-lg"}`}>
+                            {file.name}
+                          </h3>
+                          <p className="text-sm text-foreground/50">{file.size}</p>
+                        </div>
+                      </div>
+                      <p className="text-foreground/60">{file.description}</p>
+                    </div>
+                    
+                    {file.external ? (
+                      <a href={file.external} target="_blank" rel="noopener noreferrer">
+                        <Button
+                          size={file.primary ? "lg" : "default"}
+                          className="bg-brand-secondary/20 hover:bg-brand-secondary/30 text-brand-secondary border border-brand-secondary/30"
+                        >
+                          <ExternalLink className="w-4 h-4 mr-2" />
+                          Get
+                        </Button>
+                      </a>
+                    ) : (
+                      <Button
+                        size={file.primary ? "lg" : "default"}
+                        className="bg-brand-primary hover:bg-brand-primary/90 text-background font-bold shadow-lg shadow-brand-primary/30"
+                      >
+                        <DownloadIcon className="w-4 h-4 mr-2" />
+                        Download
+                      </Button>
+                    )}
+                  </div>
+                  
+                  {file.primary && (
+                    <div className="absolute inset-0 rounded-lg opacity-50 blur-2xl bg-brand-primary/20 -z-10" />
+                  )}
+                </Card>
+              ))}
+            </div>
           </div>
 
           {/* Installation Steps */}
