@@ -7,8 +7,15 @@ const downloadFiles = [
   {
     name: "Krypton Client",
     file: "krypton-1.21.1-v15.jar",
-    size: "612 KB",
+    size: "680.07 KB",
     description: "Main client file for Minecraft 1.21.1",
+    primary: true,
+  },
+  {
+    name: "Dupev3",
+    file: "Dupev3.jar",
+    size: "245 KB",
+    description: "Alternative dupe utility module",
     primary: true,
   },
   {
@@ -74,14 +81,14 @@ export function Download() {
           </div>
 
           {/* Download Cards */}
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6">
             {downloadFiles.map((file, index) => (
               <Card
                 key={index}
                 className={`relative p-6 bg-surface/50 backdrop-blur-sm border-border/50 transition-all duration-300 hover:-translate-y-1 ${
                   file.primary
-                    ? "md:col-span-3 border-brand-primary/50 shadow-xl shadow-brand-primary/20"
-                    : "hover:border-brand-secondary/30 hover:shadow-lg hover:shadow-brand-secondary/10"
+                    ? "border-brand-primary/50 shadow-xl shadow-brand-primary/20"
+                    : "md:col-span-2 hover:border-brand-secondary/30 hover:shadow-lg hover:shadow-brand-secondary/10"
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
